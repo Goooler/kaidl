@@ -99,6 +99,81 @@ class KaidlProcessorTest {
   }
 
   @Test
+  fun recognizesParcelableTypeAliasInCompiledDependency() {
+    val model =
+      KotlinCompilation().apply {
+        inheritClassPath = true
+        multiplatform = true
+        val common = workingDir.resolve("sources/Common.kt")
+        kotlincArguments = listOf("-Xcommon-sources=$common", "-Xexpect-actual-classes")
+        sources =
+          listOf(
+            SourceFile.kotlin(
+              common.name,
+              """
+              package com.example.model
+
+              internal expect interface CommonParcelable
+              """
+                .trimIndent(),
+            ),
+            androidStubsSource,
+            SourceFile.kotlin(
+              "Profile.kt",
+              """
+              package com.example.model
+
+              internal actual typealias CommonParcelable = android.os.Parcelable
+
+              class Profile : CommonParcelable {
+                override fun writeToParcel(parcel: android.os.Parcel, flags: Int) = Unit
+                override fun describeContents() = 0
+              }
+              """
+                .trimIndent(),
+            ),
+          )
+      }
+    assertThat(model.compile().exitCode).isEqualTo(KotlinCompilation.ExitCode.OK)
+
+    val compilation =
+      newCompilation(
+          annotationSource,
+          runtimeSource,
+          parcelizeStubsSource,
+          SourceFile.kotlin(
+            "ProfileService.kt",
+            """
+            package com.example.service
+
+            import com.example.model.Profile
+            import com.github.kr328.kaidl.BinderInterface
+
+            @BinderInterface
+            interface ProfileService {
+              fun echo(profile: Profile): Profile
+            }
+            """
+              .trimIndent(),
+          ),
+        )
+        .apply { classpaths += model.classesDir }
+
+    val result = compilation.compile()
+    assertThat(result.exitCode).isEqualTo(KotlinCompilation.ExitCode.OK)
+
+    val generated =
+      compilation.kspSourcesDir.resolve("kotlin/com/example/service/ProfileService.kt")
+    assertThat(generated.readText())
+      .contains(
+        "parcelableCreator<Profile>().createFromParcel(`data`)",
+        "_result.writeToParcel(reply, 0)",
+        "profile.writeToParcel(_data, 0)",
+        "parcelableCreator<Profile>().createFromParcel(_reply)",
+      )
+  }
+
+  @Test
   fun generatesDateSerializationUsingEpochMillis() {
     val compilation =
       newCompilation(annotationSource, runtimeSource, androidStubsSource, dateServiceSource)

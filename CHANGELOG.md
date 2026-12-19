@@ -3,6 +3,9 @@
 
 ## [Unreleased](https://github.com/Goooler/kaidl/compare/0.2.0...HEAD) - 2026-xx-xx
 
+### Fixed
+
+- Honor `Parcelable` models compiled with a KMP `actual typealias` or an intermediate interface.
 
 ## [0.2.0](https://github.com/Goooler/kaidl/releases/tag/0.2.0) - 2026-04-28
 

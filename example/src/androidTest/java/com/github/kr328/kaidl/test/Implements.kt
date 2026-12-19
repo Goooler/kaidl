@@ -86,6 +86,8 @@ class ComplexTypesImpl : ComplexTypeInterface {
 
   override fun echoParcelableList(l: List<ExampleParcelable>) = l
 
+  override fun echoProfile(profile: ExampleProfile) = profile
+
   override fun echoBasicInterface(b: BasicTypeInterface) = b
 
   override fun echoBasicInterfaceNullable(b: BasicTypeInterface?) = b
