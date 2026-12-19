@@ -76,7 +76,8 @@ val result = remote.echoInt(42)
 - Date types: `java.util.Date` (epoch millis)
 - UUID types: `java.util.UUID`, `kotlin.uuid.Uuid` (string encoding)
 - Generic containers: `List<T>`, `Array<T>`, `Map<K, V>`, `Set<T>`, `Pair<A, B>`
-- Parcelables: custom `Parcelable`
+- Custom `Parcelable` classes, including those that implement `Parcelable` through a Kotlin type alias
+  or an intermediate interface
 - Binder interfaces: other interfaces annotated with `@BinderInterface`
 - Nullable variants where applicable
 - Suspend functions

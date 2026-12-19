@@ -12,6 +12,8 @@ interface ComplexTypeInterface {
 
   fun echoParcelableList(l: List<ExampleParcelable>): List<ExampleParcelable>
 
+  fun echoProfile(profile: ExampleProfile): ExampleProfile
+
   fun echoBasicInterface(b: BasicTypeInterface): BasicTypeInterface
 
   fun echoBasicInterfaceNullable(b: BasicTypeInterface?): BasicTypeInterface?

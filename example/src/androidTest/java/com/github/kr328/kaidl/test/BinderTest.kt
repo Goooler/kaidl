@@ -145,6 +145,7 @@ class BinderTest {
     assertEchoEquals(random.nextParcelable(), proxy::echoParcelableNullable)
     assertEchoEquals(null, proxy::echoParcelableNullable)
     assertEchoEquals(List(10) { random.nextParcelable() }, proxy::echoParcelableList)
+    assertEchoEquals(ExampleProfile(random.nextString()), proxy::echoProfile)
 
     assertEchoEquals(random.nextInt()) { proxy.echoBasicInterface(basic).echoInt(it) }
     assertEchoEquals(random.nextInt()) { proxy.echoBasicInterfaceNullable(basic)?.echoInt(it) ?: 0 }
