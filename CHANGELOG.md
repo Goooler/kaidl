@@ -1,5 +1,7 @@
 # Change Log
 
+## [Unreleased](https://github.com/Goooler/kaidl/compare/0.2.1...HEAD) - 2026-xx-xx
+
 
 ## [0.2.1](https://github.com/Goooler/kaidl/releases/tag/0.2.1) - 2026-12-20
 
