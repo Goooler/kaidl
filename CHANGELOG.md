@@ -5,8 +5,7 @@
 
 ### Fixed
 
-- Recognize `Parcelable` models compiled with a KMP `actual typealias` or an intermediate interface
-  ([#92](https://github.com/Goooler/kaidl/issues/92)).
+- Honor `Parcelable` models compiled with a KMP `actual typealias` or an intermediate interface.
 
 ## [0.2.0](https://github.com/Goooler/kaidl/releases/tag/0.2.0) - 2026-04-28
 
